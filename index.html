@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SevAI — Find Government Schemes You Deserve</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUTH OVERLAY — Full Screen Beautiful Design -->
+<div class="auth-overlay" id="auth-overlay">
+
+  <!-- LEFT PANEL — Branding -->
+  <div class="auth-left">
+    <div class="auth-left-inner">
+      <div class="auth-brand">
+        <span class="auth-brand-icon">📚</span>
+        <span class="auth-brand-name">SevAI</span>
+      </div>
+      <h1 class="auth-headline">Find the scheme<br><em>you deserve</em></h1>
+      <p class="auth-sub">Thousands of students miss scholarships every year. SevAI matches your profile to government schemes — instantly and for free.</p>
+      <div class="auth-features">
+        <div class="auth-feat"><span class="auth-feat-icon">🎓</span><span>18+ Tamil Nadu &amp; Central schemes</span></div>
+        <div class="auth-feat"><span class="auth-feat-icon">⚡</span><span>Eligibility check in 2 minutes</span></div>
+        <div class="auth-feat"><span class="auth-feat-icon">🔒</span><span>No Aadhaar. No bank details.</span></div>
+        <div class="auth-feat"><span class="auth-feat-icon">✅</span><span>Track all your applications</span></div>
+      </div>
+      <div class="auth-stats-row">
+        <div class="auth-stat"><div class="auth-stat-num">18+</div><div class="auth-stat-label">Schemes</div></div>
+        <div class="auth-stat"><div class="auth-stat-num">Free</div><div class="auth-stat-label">Always</div></div>
+        <div class="auth-stat"><div class="auth-stat-num">2 min</div><div class="auth-stat-label">To check</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL — Form -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+
+      <!-- Apply banner — shown only when triggered from Apply Now -->
+      <div class="auth-apply-banner" id="auth-apply-banner" style="display:none;">
+        <span>🎯</span>
+        <span>Sign in to apply for this scheme and track your application</span>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuth('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuth('register')">Create Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form active" id="auth-login">
+        <div class="auth-group">
+          <label>Email address</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">✉️</span>
+            <input type="email" id="login-email" placeholder="you@email.com">
+          </div>
+        </div>
+        <div class="auth-group">
+          <label>Password</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">🔑</span>
+            <input type="password" id="login-pass" placeholder="••••••••">
+          </div>
+        </div>
+        <button class="btn-auth" onclick="doLogin()">Sign In →</button>
+        <p class="auth-error" id="login-error" style="display:none;"></p>
+        <p class="auth-switch-text">Don't have an account? <button class="auth-switch-btn" onclick="switchAuth('register')">Create one free</button></p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="auth-form" id="auth-register">
+        <div class="auth-row">
+          <div class="auth-group">
+            <label>First name</label>
+            <input type="text" id="reg-first" placeholder="Ramesh">
+          </div>
+          <div class="auth-group">
+            <label>Last name</label>
+            <input type="text" id="reg-last" placeholder="Kumar">
+          </div>
+        </div>
+        <div class="auth-group">
+          <label>Email address</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">✉️</span>
+            <input type="email" id="reg-email" placeholder="you@email.com">
+          </div>
+        </div>
+        <div class="auth-row">
+          <div class="auth-group">
+            <label>Phone</label>
+            <input type="tel" id="reg-phone" maxlength="10" placeholder="10-digit number">
+          </div>
+          <div class="auth-group">
+            <label>State</label>
+            <select id="reg-state">
+              <option value="">Select state</option>
+              <option>Tamil Nadu</option><option>Karnataka</option><option>Maharashtra</option>
+              <option>Uttar Pradesh</option><option>West Bengal</option><option>Andhra Pradesh</option>
+              <option>Telangana</option><option>Kerala</option><option>Gujarat</option>
+              <option>Rajasthan</option><option>Bihar</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="auth-group">
+          <label>Password</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">🔑</span>
+            <input type="password" id="reg-pass" placeholder="Min 6 characters">
+          </div>
+        </div>
+        <button class="btn-auth" onclick="doRegister()">Create Free Account →</button>
+        <p class="auth-error" id="register-error" style="display:none;"></p>
+        <p class="auth-switch-text">Already have an account? <button class="auth-switch-btn" onclick="switchAuth('login')">Sign in</button></p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">📚 SevAI</div>
+  <div class="nav-links">
+    <button class="nav-link active" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-link" id="nav-browse" onclick="showPage('browse')">Browse</button>
+    <button class="nav-link" id="nav-check" onclick="showPage('check')">Check Eligibility</button>
+    <button class="nav-link" id="nav-post" onclick="showPage('post')">Post Scholarship</button>
+    <button class="nav-link" id="nav-about" onclick="showPage('about')">About</button>
+  </div>
+  <div class="nav-right">
+    <div class="nav-user" onclick="showPage('profile')" id="nav-user-btn">
+      <div class="nav-avatar" id="nav-avatar">?</div>
+      <span class="nav-username" id="nav-username">My Account</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">🇮🇳 Made for India's Students</div>
+    <h1>Find the schemes <em>you deserve</em></h1>
+    <p>Thousands of students miss scholarships every year simply because they don't know they qualify. SevAI matches your profile to government and NGO welfare schemes — instantly.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('check')">Check my eligibility →</button>
+      <button class="btn-secondary" onclick="showPage('browse')">Browse all schemes</button>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="scheme-count">18+</div><div class="stat-label">Welfare schemes</div></div>
+    <div class="stat-card"><div class="stat-num">2 min</div><div class="stat-label">To check eligibility</div></div>
+    <div class="stat-card"><div class="stat-num">0</div><div class="stat-label">Documents needed now</div></div>
+    <div class="stat-card"><div class="stat-num">Free</div><div class="stat-label">Always &amp; forever</div></div>
+  </div>
+  <div class="how-section">
+    <h2>How SevAI works</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Enter your details</h3><p>Share basic info — age, income, student status, state. No Aadhaar, no sensitive data.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>We match instantly</h3><p>Our AI checks your profile against all available scheme criteria in seconds.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Get your results</h3><p>See exactly which schemes you qualify for, what benefits you get, and how to apply.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- BROWSE -->
+<div class="page" id="page-browse">
+  <div class="page-header">
+    <h1>Browse Schemes</h1>
+    <button class="btn-primary" onclick="showPage('post')">+ Post a Scholarship</button>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterSchemes('all',this)">All</button>
+    <button class="filter-btn" onclick="filterSchemes('scholarship',this)">Scholarship</button>
+    <button class="filter-btn" onclick="filterSchemes('sc',this)">SC / SCA</button>
+    <button class="filter-btn" onclick="filterSchemes('bc',this)">BC / MBC</button>
+    <button class="filter-btn" onclick="filterSchemes('obc',this)">OBC</button>
+    <button class="filter-btn" onclick="filterSchemes('merit',this)">Merit Based</button>
+    <button class="filter-btn" onclick="filterSchemes('minority',this)">Minority</button>
+    <button class="filter-btn" onclick="filterSchemes('govt',this)">Government</button>
+    <button class="filter-btn" onclick="filterSchemes('ngo',this)">NGO</button>
+  </div>
+  <div class="schemes-grid" id="schemes-grid"></div>
+</div>
+
+<!-- CHECK ELIGIBILITY -->
+<div class="page" id="page-check">
+  <div class="form-card">
+    <div class="form-steps-bar">
+      <div class="form-step-tab active" id="tab1">1. Basic Info</div>
+      <div class="form-step-tab" id="tab2">2. Education</div>
+      <div class="form-step-tab" id="tab3">3. Background</div>
+      <div class="form-step-tab" id="tab4">4. Income</div>
+    </div>
+    <!-- Step 1 -->
+    <div class="form-section active" id="step1">
+      <h2>Basic Info</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Age</label><input type="number" id="age" min="1" max="100" placeholder="e.g. 19"></div>
+        <div class="form-group">
+          <label>Phone number</label>
+          <input type="tel" id="phone" maxlength="10" placeholder="10-digit mobile number">
+          <div class="error-msg" id="phone-err">Enter a valid 10-digit phone number</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" name="gender" id="g-male" value="Male"><label for="g-male">Male</label></div>
+          <div class="radio-option"><input type="radio" name="gender" id="g-female" value="Female"><label for="g-female">Female</label></div>
+          <div class="radio-option"><input type="radio" name="gender" id="g-other" value="Other" onchange="showOther('gender-other','g-other')"><label for="g-other">Other</label></div>
+        </div>
+        <div class="other-wrap" id="gender-other"><input type="text" placeholder="Please specify your gender"></div>
+      </div>
+      <div class="form-group"><label>State</label>
+        <select id="state">
+          <option value="">Select your state</option>
+          <option>Tamil Nadu</option><option>Karnataka</option><option>Maharashtra</option>
+          <option>Uttar Pradesh</option><option>West Bengal</option><option>Rajasthan</option>
+          <option>Madhya Pradesh</option><option>Bihar</option><option>Andhra Pradesh</option>
+          <option>Telangana</option><option>Kerala</option><option>Gujarat</option>
+          <option>Odisha</option><option>Punjab</option><option>Haryana</option>
+          <option>Jharkhand</option><option>Assam</option><option>Chhattisgarh</option>
+          <option>Delhi</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-nav"><div></div><button class="btn-primary" onclick="goStep(2)">Next →</button></div>
+    </div>
+    <!-- Step 2 -->
+    <div class="form-section" id="step2">
+      <h2>Education</h2>
+      <div class="form-group">
+        <label>Currently a student?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" name="student" id="s-yes" value="Yes" onchange="toggleStudentFields()"><label for="s-yes">Yes</label></div>
+          <div class="radio-option"><input type="radio" name="student" id="s-no" value="No" onchange="toggleStudentFields()"><label for="s-no">No</label></div>
+        </div>
+      </div>
+      <div id="student-fields">
+        <div class="form-group"><label>Education level</label>
+          <select id="edu-level">
+            <option value="">Select level</option>
+            <option>Class 8 – 10</option><option>Class 11 – 12</option>
+            <option>Undergraduate (UG)</option><option>Postgraduate (PG)</option>
+            <option>Diploma / ITI</option><option>PhD / Research</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Type of institution</label>
+          <select id="institution">
+            <option value="">Select type</option>
+            <option>Government College / School</option><option>Aided Private Institution</option>
+            <option>Unaided Private Institution</option><option>Central University / NIT / IIT</option>
+            <option>Open University / Distance</option>
+          </select>
+        </div>
+      </div>
+      <div id="non-student-fields" style="display:none;">
+        <div class="form-group"><label>Current occupation</label>
+          <select id="occupation">
+            <option value="">Select occupation</option>
+            <option>Self-employed / Business</option><option>Salaried employee</option>
+            <option>Daily wage worker</option><option>Farmer</option>
+            <option>Unemployed / Job seeking</option><option>Homemaker</option><option>Other</option>
+          </select>
+        </div>
+        <div class="other-wrap" id="occ-other"><input type="text" placeholder="Please specify occupation"></div>
+      </div>
+      <div class="form-nav">
+        <button class="btn-secondary" onclick="goStep(1)">← Back</button>
+        <button class="btn-primary" onclick="goStep(3)">Next →</button>
+      </div>
+    </div>
+    <!-- Step 3 -->
+    <div class="form-section" id="step3">
+      <h2>Background</h2>
+      <div class="form-group">
+        <label>Caste category</label>
+        <select id="caste" onchange="toggleCasteOther()">
+          <option value="">Select category</option>
+          <option>General</option><option>OBC</option><option>BC</option><option>MBC</option>
+          <option>SC</option><option>SCA</option><option>ST</option><option>Other</option>
+        </select>
+        <div class="other-wrap" id="caste-other"><input type="text" placeholder="Please specify caste category"></div>
+      </div>
+      <div class="form-group">
+        <label>Religion</label>
+        <select id="religion" onchange="toggleReligionOther()">
+          <option value="">Select religion</option>
+          <option>Hindu</option><option>Muslim</option><option>Christian</option>
+          <option>Sikh</option><option>Buddhist</option><option>Jain</option><option>Other</option>
+        </select>
+        <div class="other-wrap" id="religion-other"><input type="text" placeholder="Please specify religion"></div>
+      </div>
+      <div class="form-group">
+        <label>Person with disability?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" name="pwd" id="pwd-yes" value="Yes"><label for="pwd-yes">Yes</label></div>
+          <div class="radio-option"><input type="radio" name="pwd" id="pwd-no" value="No"><label for="pwd-no">No</label></div>
+        </div>
+      </div>
+      <div class="form-nav">
+        <button class="btn-secondary" onclick="goStep(2)">← Back</button>
+        <button class="btn-primary" onclick="goStep(4)">Next →</button>
+      </div>
+    </div>
+    <!-- Step 4 -->
+    <div class="form-section" id="step4">
+      <h2>Income &amp; Academic Details</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Annual family income (₹)</label><input type="number" id="income" placeholder="e.g. 250000"></div>
+        <div class="form-group"><label>Last exam percentage (%)</label><input type="number" id="percentage" min="0" max="100" placeholder="e.g. 78"></div>
+      </div>
+      <div class="form-group"><label>Whose income are you reporting?</label>
+        <select id="income-source">
+          <option value="">Select</option>
+          <option>Parents / Guardian</option><option>Self</option><option>Household combined</option>
+        </select>
+      </div>
+      <div class="form-nav">
+        <button class="btn-secondary" onclick="goStep(3)">← Back</button>
+        <button class="btn-primary" onclick="checkEligibility()">Check Eligibility →</button>
+      </div>
+    </div>
+    <!-- Results -->
+    <div class="form-section" id="step-result">
+      <h2 id="result-title">Your Eligibility Report</h2>
+      <div id="result-list"></div>
+      <div style="margin-top:24px;">
+        <button class="btn-secondary" onclick="goStep(1);resetForm()">Check Again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POST SCHOLARSHIP -->
+<div class="page" id="page-post">
+  <div class="post-form">
+    <h1>Post a Scholarship</h1>
+    <p>Add a scholarship to help students discover it on SevAI. Once submitted, it will appear in Browse Schemes.</p>
+    <div class="success-toast" id="post-success">✅ Scholarship posted! It now appears in Browse Schemes.</div>
+    <div class="form-group">
+      <label>Organisation type</label>
+      <div class="trust-toggle">
+        <button class="trust-btn active" id="trust-govt-btn" onclick="setTrust('govt')">🏛 Government / Public</button>
+        <button class="trust-btn" id="trust-ngo-btn" onclick="setTrust('ngo')">🤝 NGO / Private</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Registration certificate <span style="color:var(--muted);font-weight:400;">(PDF or image — required for trust verification)</span></label>
+      <div class="cert-upload" onclick="document.getElementById('cert-file').click()">
+        <div style="font-size:28px;">📄</div>
+        <strong id="cert-label">Click to upload certificate</strong>
+        <p>PDF, JPG, or PNG · Max 5 MB · Helps students verify your scholarship</p>
+        <input type="file" id="cert-file" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="showCertName(this)">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Scholarship name</label><input type="text" id="sch-name" placeholder="e.g. XYZ Merit Scholarship 2025"></div>
+      <div class="form-group"><label>Organisation name</label><input type="text" id="sch-org" placeholder="e.g. ABC Foundation"></div>
+    </div>
+    <div class="form-group">
+      <label>Description <span style="color:var(--muted);font-weight:400;">(max 80 words)</span></label>
+      <div class="desc-wrap">
+        <textarea id="sch-desc" rows="4" placeholder="Brief description — who it's for, purpose, and eligibility..." oninput="countWords(this)"></textarea>
+        <span class="desc-count" id="desc-count">0 / 80 words</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Application start date</label><input type="date" id="sch-start"></div>
+      <div class="form-group"><label>Application end date</label><input type="date" id="sch-end"></div>
+    </div>
+    <div class="form-group"><label>Benefit / Amount</label><input type="text" id="sch-benefit" placeholder="e.g. ₹15,000 per year or Full tuition fee"></div>
+    <div class="form-group">
+      <label>Application fee</label>
+      <div class="fee-section">
+        <input type="text" id="sch-fee" placeholder="Type amount or describe fee structure (e.g. ₹500 registration)">
+        <button class="fee-free-btn" onclick="setFree()">No Fee / Free</button>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Eligible caste categories</label>
+        <select id="sch-caste" multiple style="height:110px;">
+          <option>All</option><option>General</option><option>OBC</option>
+          <option>BC</option><option>MBC</option><option>SC</option><option>SCA</option><option>ST</option>
+        </select>
+        <p style="font-size:12px;color:var(--muted);margin-top:4px;">Hold Ctrl/Cmd to select multiple</p>
+      </div>
+      <div class="form-group">
+        <label>Applicable states</label>
+        <select id="sch-state" multiple style="height:110px;">
+          <option>All India</option><option>Tamil Nadu</option><option>Karnataka</option>
+          <option>Maharashtra</option><option>Uttar Pradesh</option><option>West Bengal</option>
+          <option>Andhra Pradesh</option><option>Telangana</option><option>Kerala</option>
+          <option>Gujarat</option><option>Other</option>
+        </select>
+        <p style="font-size:12px;color:var(--muted);margin-top:4px;">Hold Ctrl/Cmd to select multiple</p>
+      </div>
+    </div>
+    <div class="form-group"><label>Apply link (URL)</label><input type="url" id="sch-link" placeholder="https://yourwebsite.com/apply"></div>
+    <button class="btn-primary" style="width:100%;padding:14px;" onclick="submitScholarship()">Submit Scholarship →</button>
+  </div>
+</div>
+
+<!-- PROFILE — Dynamic dashboard shown after login -->
+<div class="page" id="page-profile">
+  <!-- Profile will be dynamically rendered by JS -->
+  <div id="profile-content"></div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <h1>About SevAI</h1>
+    <p>We're on a mission to make sure no eligible student misses a scholarship just because they didn't know it existed.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card"><div class="about-card-icon">🎯</div><h3>Our mission</h3><p>SevAI bridges the awareness gap between government welfare schemes and the millions of students who qualify for them but never apply.</p></div>
+    <div class="about-card"><div class="about-card-icon">🤖</div><h3>AI-powered matching</h3><p>Our AI engine cross-references your profile against detailed scheme eligibility criteria to give you accurate, personalised matches in seconds.</p></div>
+    <div class="about-card"><div class="about-card-icon">🇮🇳</div><h3>Built for India</h3><p>We cover central and state-level schemes across all major categories — SC, SCA, ST, BC, MBC, OBC, minorities, and merit-based scholarships.</p></div>
+    <div class="about-card"><div class="about-card-icon">🔒</div><h3>Privacy first</h3><p>We collect only what's needed to match you to schemes. No Aadhaar, no bank details, no sensitive data stored.</p></div>
+  </div>
+  <div class="team-section">
+    <h2>Our privacy commitments</h2>
+    <p>SevAI was built with a privacy-first approach. Here's what we commit to every user:</p>
+    <ul class="privacy-list">
+      <li>No Aadhaar number required at any point</li>
+      <li>No bank account details collected or stored</li>
+      <li>Minimal data collection — only what's needed to match schemes</li>
+      <li>No data sold to third parties, ever</li>
+      <li>Open and transparent about what data we use</li>
+    </ul>
+    <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border);">
+      <p style="font-size:13px;color:var(--muted);">SevAI is built to help students and citizens discover welfare schemes. For questions or partnerships: <a href="mailto:hello@sevai.in" style="color:var(--green);">hello@sevai.in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEME DETAIL MODAL -->
+<div class="modal-overlay" id="scheme-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+
+
+<!-- CHATBOT -->
+<button class="chat-fab" onclick="toggleChat()">💬</button>
+<div class="chat-box" id="chat-box">
+  <div class="chat-header">
+    <div><h4>SevAI Assistant</h4></div>
+    <button class="chat-close" onclick="toggleChat()">×</button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs">
+    <div class="chat-msg bot">Hi! Ask me about any scholarship or government scheme. 😊</div>
+  </div>
+  <div class="quick-chips">
+    <button class="quick-chip" onclick="sendQuick('BC MBC scholarship?')">BC/MBC</button>
+    <button class="quick-chip" onclick="sendQuick('SC SCA scholarship Tamil Nadu')">SC/SCA TN</button>
+    <button class="quick-chip" onclick="sendQuick('How to apply?')">How to apply?</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Ask about schemes..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
